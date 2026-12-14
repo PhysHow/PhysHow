@@ -1,0 +1,7 @@
+.git
+assets
+docs
+examples
+PhysHow-Studio
+**/__pycache__
+*.pyc

@@ -1,0 +1,23 @@
+# Runtime configuration for environment generation (`python -m generation.launch`).
+# Copy to `generation/runtime.toml` (gitignored) or pass `--runtime`.
+# Relative paths resolve against the repository root; `~` expands to your home directory.
+
+backend = "docker"            # "docker" or "sif" (Apptainer / Singularity)
+work = "~/physhow-work"       # Holds envs/, runs/ and scratch files
+
+[image]
+docker = "physhow-gen:latest"
+sif = "~/physhow-work/physhow-gen.sif"
+
+[agent]
+provider = "codex"            # "codex" or "claude"
+model = "gpt-6.3-astra"
+effort = "high"
+minutes = 240                 # Time budget in the build prompt
+auth = "~/.codex/auth.json"   # Path to Codex auth.json (for codex and `concept`)
+
+# Or switch to Claude Code:
+# provider = "claude"
+# model = "claude-opus-5-5"
+# effort = "high"
+# oauth_token = ""            # Token from `claude setup-token`

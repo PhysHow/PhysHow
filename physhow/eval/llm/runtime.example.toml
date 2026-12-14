@@ -1,0 +1,13 @@
+# Container runtime for LLM policy evaluation (`python -m physhow.eval.llm`).
+# Copy to `physhow/eval/llm/runtime.toml` (gitignored) or pass `--runtime`.
+# Relative paths resolve against the repository root; `~` expands to your home directory.
+
+backend = "docker"            # "docker" or "sif" (Apptainer / Singularity)
+
+[image]
+docker = "physhow-eval:latest"
+sif = "~/physhow-work/physhow-eval.sif"
+
+[auth]
+codex = "~/.codex/auth.json"  # Path to Codex auth.json
+claude_oauth_token = ""       # Token from `claude setup-token`

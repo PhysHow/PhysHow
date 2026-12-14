@@ -1,0 +1,11 @@
+.venv/
+/uv.lock
+__pycache__/
+*.pyc
+*.egg-info/
+/build/
+/dist/
+/PhysHow-Studio
+/results/
+runtime.toml
+MUJOCO_LOG.TXT
